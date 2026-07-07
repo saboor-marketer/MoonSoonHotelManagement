@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonSoon - Luxury Hotel Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-moon-stars"></i> MoonSoon
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resorts">Resorts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rooms">Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#amenities">Amenities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profile">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container text-center">
+                <h1 class="display-1 fw-bold">Welcome to MoonSoon</h1>
+                <p class="lead">Experience Luxury Beyond Imagination</p>
+                <a href="#resorts" class="btn btn-primary btn-lg">Explore Resorts</a>
+                <a href="#rooms" class="btn btn-outline-light btn-lg">Book Rooms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resorts Section -->
+    <section id="resorts" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Luxury Resorts</h2>
+            <div class="row" id="resorts-container">
+                <!-- Resort cards will be dynamically added -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Premium Rooms</h2>
+            <div class="row" id="rooms-container">
+                <!-- Room cards will be dynamically added -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Explore Our Amenities</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card amenity-card h-100">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" class="card-img-top" alt="Cafeteria">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-cup-hot"></i> Cafeteria</h5>
+                            <p class="card-text">Enjoy exquisite dining experiences with world-class cuisine.</p>
+                            <button class="btn btn-primary" onclick="showAmenityDetails('cafeteria')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card amenity-card h-100">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" class="card-img-top" alt="Coffee Bar">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-cup-straw"></i> Coffee Bars</h5>
+                            <p class="card-text">Premium coffee and artisan beverages in a cozy atmosphere.</p>
+                            <button class="btn btn-primary" onclick="showAmenityDetails('coffee')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card amenity-card h-100">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400" class="card-img-top" alt="Gym">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-activity"></i> Fitness Center</h5>
+                            <p class="card-text">State-of-the-art gym with personal trainers available.</p>
+                            <button class="btn btn-primary" onclick="showAmenityDetails('gym')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card amenity-card h-100">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=400" class="card-img-top" alt="Swimming Pool">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-water"></i> Swimming Pools</h5>
+                            <p class="card-text">Indoor and outdoor pools with stunning views.</p>
+                            <button class="btn btn-primary" onclick="showAmenityDetails('pool')">Explore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Your Profile</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Create Profile</h4>
+                            <form id="profile-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="profile-name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="profile-email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="profile-phone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" id="profile-address" rows="2"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Create Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <h4 class="mb-3">Your Profiles</h4>
+                    <div id="profiles-container">
+                        <!-- Profile cards will be dynamically added -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section id="bookings" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Your Bookings</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h4 class="mb-3">Resort Bookings</h4>
+                    <div id="resort-bookings-container">
+                        <!-- Resort bookings will be displayed here -->
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h4 class="mb-3">Room Bookings</h4>
+                    <div id="room-bookings-container">
+                        <!-- Room bookings will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container">
+            <h2 class="text-center mb-5">Contact Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <h4>Get in Touch</h4>
+                        <p><i class="bi bi-geo-alt"></i> 123 Luxury Lane, Paradise Island</p>
+                        <p><i class="bi bi-telephone"></i> +1 (555) 123-4567</p>
+                        <p><i class="bi bi-envelope"></i> info@moonsoon.com</p>
+                        <p><i class="bi bi-clock"></i> 24/7 Customer Service</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <form id="contact-form">
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="contact-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contact-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="contact-subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" id="contact-message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2024 MoonSoon Hotel Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Resort Booking Modal -->
+    <div class="modal fade" id="resortBookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book Resort</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="resort-booking-form">
+                        <input type="hidden" id="resort-id">
+                        <div class="mb-3">
+                            <label class="form-label">Select Profile</label>
+                            <select class="form-select" id="resort-profile" required>
+                                <option value="">Choose a profile</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Check-in Date</label>
+                            <input type="date" class="form-control" id="resort-checkin" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Check-out Date</label>
+                            <input type="date" class="form-control" id="resort-checkout" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Number of Guests</label>
+                            <input type="number" class="form-control" id="resort-guests" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Special Requests</label>
+                            <textarea class="form-control" id="resort-requests" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Booking Modal -->
+    <div class="modal fade" id="roomBookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book Room</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="room-booking-form">
+                        <input type="hidden" id="room-id">
+                        <div class="mb-3">
+                            <label class="form-label">Select Profile</label>
+                            <select class="form-select" id="room-profile" required>
+                                <option value="">Choose a profile</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Check-in Date</label>
+                            <input type="date" class="form-control" id="room-checkin" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Check-out Date</label>
+                            <input type="date" class="form-control" id="room-checkout" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Number of Guests</label>
+                            <input type="number" class="form-control" id="room-guests" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Room Preferences</label>
+                            <select class="form-select" id="room-preferences">
+                                <option value="standard">Standard</option>
+                                <option value="sea-view">Sea View</option>
+                                <option value="mountain-view">Mountain View</option>
+                                <option value="suite">Suite</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-profile-form">
+                        <input type="hidden" id="edit-profile-id">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="edit-profile-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="edit-profile-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="edit-profile-phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="edit-profile-address" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Amenity Details Modal -->
+    <div class="modal fade" id="amenityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="amenity-modal-title">Amenity Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="amenity-modal-body">
+                    <!-- Amenity details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
